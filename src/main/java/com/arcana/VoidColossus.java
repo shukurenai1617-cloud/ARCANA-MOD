@@ -64,7 +64,7 @@ public class VoidColossus extends Zombie {
             if (p.isCreative() || p.isSpectator() || p.distanceTo(this) > 24) continue;
             Vec3 pull = position().subtract(p.position()).normalize().scale(1.4);
             p.setDeltaMovement(pull.x, 0.7, pull.z);
-            p.syncVelocity = true;
+            p.hurtMarked = true;
             p.hurtServer(world, world.damageSources().indirectMagic(this, this), 7f);
         }
         world.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 3, getZ(), 300, 4, 3, 4, 0.4);
