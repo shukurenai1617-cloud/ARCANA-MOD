@@ -30,6 +30,11 @@ public class VoidColossus extends ArcanaBoss {
     }
 
     @Override
+    protected int circleColor() {
+        return MagicCircle.VIOLET;
+    }
+
+    @Override
     protected void strike(ServerLevel world, LivingEntity target, int which) {
         if (which == 0) pull(world);
         else if (which == 1) beam(world, target);
@@ -63,7 +68,7 @@ public class VoidColossus extends ArcanaBoss {
     /** Teleports beside the target and crushes everything close. */
     private void blink(ServerLevel world, LivingEntity target) {
         world.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 3, getZ(), 150, 1, 3, 1, 0.2);
-        teleportTo(target.getX() + 2, target.getY(), target.getZ() + 2);
+        teleportTo(target.getX() + 4, target.getY(), target.getZ() + 4);
         world.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1, getZ(), 2, 1, 0, 1, 0);
         for (ServerPlayer p : world.players()) {
             if (!p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 6) {

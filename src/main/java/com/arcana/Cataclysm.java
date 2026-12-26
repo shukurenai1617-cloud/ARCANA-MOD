@@ -72,6 +72,11 @@ public final class Cataclysm {
         ServerLevel w = c.world;
         Vec3 o = c.center;
         int t = c.age;
+        if (t <= 140 && t % 4 == 0) { // stacked spell circles, counter-rotating
+            MagicCircle.draw(w, o.add(0, 0.2, 0), 18, MagicCircle.CRIMSON, 8, t * 0.03);
+            MagicCircle.draw(w, o.add(0, 25, 0), 12, MagicCircle.GOLD, 6, -t * 0.05);
+            MagicCircle.draw(w, o.add(0, 40, 0), 8, MagicCircle.VIOLET, 5, t * 0.08);
+        }
         if (t < 80) { // charge up
             if (t % 2 == 0) {
                 ring(c, ParticleTypes.SOUL_FIRE_FLAME, RADIUS * (1 - t / 90.0), 0.3, 90);

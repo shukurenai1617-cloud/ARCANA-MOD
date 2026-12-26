@@ -18,6 +18,9 @@ public class InfernoModel extends EntityModel<BossRenderState> {
     private final ModelPart legR;
     private final ModelPart orbit;
 
+    private final ModelPart pupil0;
+    private final ModelPart pupil1;
+
     public InfernoModel(ModelPart root) {
         super(root);
         body = root.getChild("body");
@@ -27,6 +30,8 @@ public class InfernoModel extends EntityModel<BossRenderState> {
         legL = root.getChild("leg_l");
         legR = root.getChild("leg_r");
         orbit = root.getChild("orbit");
+        pupil0 = head.getChild("pupil0");
+        pupil1 = head.getChild("pupil1");
     }
 
     public static LayerDefinition layer() {
@@ -50,6 +55,10 @@ public class InfernoModel extends EntityModel<BossRenderState> {
                 PartPose.offset(-3f, 13f, 0f));
         PartDefinition orbit = parts.addOrReplaceChild("orbit", CubeListBuilder.create().texOffs(64, 30).addBox(-14f, -1f, -1f, 3f, 3f, 3f).texOffs(76, 30).addBox(11f, -1f, -1f, 3f, 3f, 3f).texOffs(88, 30).addBox(-1f, -1f, 11f, 3f, 3f, 3f),
                 PartPose.offset(0f, -4f, 0f));
+        head.addOrReplaceChild("pupil0", CubeListBuilder.create().texOffs(0, 120).addBox(-0.5f, -0.5f, -0.5f, 1f, 1f, 1f),
+                PartPose.offset(-2f, -5f, -3.8f));
+        head.addOrReplaceChild("pupil1", CubeListBuilder.create().texOffs(0, 120).addBox(-0.5f, -0.5f, -0.5f, 1f, 1f, 1f),
+                PartPose.offset(2f, -5f, -3.8f));
         return LayerDefinition.create(mesh, 128, 128);
     }
 
@@ -84,5 +93,13 @@ public class InfernoModel extends EntityModel<BossRenderState> {
             head.xRot = -0.7f * p;
             orbit.yRot = t * 0.6f;
         }
+        // eyes dart around, and lock forward while attacking
+        float calm = 1f - state.attackProgress;
+        float lookX = Mth.sin(t * 0.09f) * Mth.sin(t * 0.023f) * 0.5f * calm;
+        float lookY = Mth.sin(t * 0.057f) * 0.4f * calm;
+        pupil0.x += lookX;
+        pupil0.y += lookY;
+        pupil1.x += lookX;
+        pupil1.y += lookY;
     }
 }

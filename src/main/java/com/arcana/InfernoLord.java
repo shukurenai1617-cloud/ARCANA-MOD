@@ -31,6 +31,11 @@ public class InfernoLord extends ArcanaBoss {
     }
 
     @Override
+    protected int circleColor() {
+        return MagicCircle.ORANGE;
+    }
+
+    @Override
     protected void strike(ServerLevel world, LivingEntity target, int which) {
         if (which == 0) volley(world, target);
         else if (which == 1) slam(world);

@@ -88,6 +88,7 @@ public final class TeleportNet {
         player.stopRiding();
         player.teleportTo(world, x + 0.5, y, z + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
         player.resetFallDistance();
+        MagicCircle.draw(world, player.position().add(0, 0.1, 0), 2.5, MagicCircle.VIOLET, 8, 0);
         world.sendParticles(ParticleTypes.REVERSE_PORTAL, x + 0.5, y + 1, z + 0.5, 120, 0.5, 1, 0.5, 0.2);
         WandItem.sound(world, player.position(), SoundEvents.ENDERMAN_TELEPORT, 1f, 1f);
         player.sendOverlayMessage(Component.literal("Teleported to " + x + " " + y + " " + z));

@@ -18,6 +18,8 @@ public class VoidModel extends EntityModel<BossRenderState> {
     private final ModelPart tail;
     private final ModelPart orbit;
 
+    private final ModelPart pupil0;
+
     public VoidModel(ModelPart root) {
         super(root);
         body = root.getChild("body");
@@ -27,6 +29,7 @@ public class VoidModel extends EntityModel<BossRenderState> {
         armR = root.getChild("arm_r");
         tail = root.getChild("tail");
         orbit = root.getChild("orbit");
+        pupil0 = head.getChild("pupil0");
     }
 
     public static LayerDefinition layer() {
@@ -46,6 +49,8 @@ public class VoidModel extends EntityModel<BossRenderState> {
                 PartPose.offset(0f, 12f, 0f));
         PartDefinition orbit = parts.addOrReplaceChild("orbit", CubeListBuilder.create().texOffs(54, 32).addBox(-18f, -2f, -2f, 4f, 4f, 4f).texOffs(70, 32).addBox(14f, -2f, -2f, 4f, 4f, 4f).texOffs(86, 32).addBox(-2f, -2f, 14f, 4f, 4f, 4f).texOffs(102, 32).addBox(-2f, -2f, -18f, 4f, 4f, 4f),
                 PartPose.offset(0f, 2f, 0f));
+        head.addOrReplaceChild("pupil0", CubeListBuilder.create().texOffs(0, 120).addBox(-1.0f, -1.5f, -0.5f, 2f, 3f, 1f),
+                PartPose.offset(0f, -4.5f, -3.8f));
         return LayerDefinition.create(mesh, 128, 128);
     }
 
@@ -81,5 +86,11 @@ public class VoidModel extends EntityModel<BossRenderState> {
             armR.zRot = -fold * p;
             body.yRot = p * 3.14f;
         }
+        // eyes dart around, and lock forward while attacking
+        float calm = 1f - state.attackProgress;
+        float lookX = Mth.sin(t * 0.09f) * Mth.sin(t * 0.023f) * 1.8f * calm;
+        float lookY = Mth.sin(t * 0.057f) * 0.9f * calm;
+        pupil0.x += lookX;
+        pupil0.y += lookY;
     }
 }

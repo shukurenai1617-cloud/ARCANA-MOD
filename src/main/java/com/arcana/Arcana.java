@@ -40,9 +40,9 @@ public class Arcana implements ModInitializer {
     @Override
     public void onInitialize() {
         INFERNO_LORD = entity("inferno_lord", EntityType.Builder.<InfernoLord>of(InfernoLord::new, MobCategory.MONSTER)
-                .sized(0.6f, 1.95f).fireImmune().clientTrackingRange(10));
+                .sized(1.25f, 2.15f).eyeHeight(1.88f).fireImmune().clientTrackingRange(10));
         VOID_COLOSSUS = entity("void_colossus", EntityType.Builder.<VoidColossus>of(VoidColossus::new, MobCategory.MONSTER)
-                .sized(0.6f, 1.95f).fireImmune().clientTrackingRange(10));
+                .sized(1.5f, 2.32f).eyeHeight(2.03f).fireImmune().clientTrackingRange(10));
         FabricDefaultAttributeRegistry.register(INFERNO_LORD, InfernoLord.attributes());
         FabricDefaultAttributeRegistry.register(VOID_COLOSSUS, VoidColossus.attributes());
 

@@ -44,6 +44,8 @@ public abstract class ArcanaBoss extends Monster {
     /** Called once, when the windup animation reaches the hit. */
     protected abstract void strike(ServerLevel world, LivingEntity target, int which);
 
+    protected abstract int circleColor();
+
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -61,6 +63,9 @@ public abstract class ArcanaBoss extends Monster {
         LivingEntity target = getTarget();
         if (attack >= 0) {
             getNavigation().stop();
+            if (attackTicks < WINDUP && attackTicks % 4 == 0) {
+                MagicCircle.draw(world, position().add(0, 0.15, 0), 4, circleColor(), 8, attackTicks * 0.1);
+            }
             if (++attackTicks == WINDUP && target != null && target.isAlive()) strike(world, target, attack);
             if (attackTicks >= ATTACK_LENGTH) {
                 attack = -1;

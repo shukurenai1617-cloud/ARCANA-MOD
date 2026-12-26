@@ -43,6 +43,15 @@ public class WandItem extends Item {
             case MOVEMENT -> move(world, player);
             case CATACLYSM -> Cataclysm.cast(world, player) ? 1200 : 20;
         };
+        if (kind != Kind.TELEPORT) {
+            int color = switch (kind) {
+                case FIREBALL -> MagicCircle.ORANGE;
+                case BEAM -> MagicCircle.CYAN;
+                case MOVEMENT -> MagicCircle.GREEN;
+                default -> MagicCircle.GOLD;
+            };
+            MagicCircle.draw(world, player.position().add(0, 0.1, 0), 1.8, color, 6, player.tickCount * 0.1);
+        }
         player.getCooldowns().addCooldown(stack, cooldown);
         return InteractionResult.SUCCESS;
     }
