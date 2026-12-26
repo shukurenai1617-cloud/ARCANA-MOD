@@ -92,7 +92,7 @@ public class WandItem extends Item {
                 ? new Vec3(look.x * 0.6, 2.2, look.z * 0.6)
                 : look.scale(2.6).add(0, 0.25, 0);
         player.setDeltaMovement(push);
-        player.syncVelocity = true;
+        player.hurtMarked = true;
         player.resetFallDistance();
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 120, 0));
         player.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 2));
