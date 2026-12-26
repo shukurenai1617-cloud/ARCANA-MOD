@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "arcana",
+  "version": "${version}",
+  "name": "Arcana",
+  "description": "Magic wands, bosses and a cataclysm spell.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.arcana.Arcana"],
+    "client": ["com.arcana.client.ArcanaClient"]
+  },
+  "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}

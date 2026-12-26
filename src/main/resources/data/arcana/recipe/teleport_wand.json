@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  G",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "G": "minecraft:ender_eye",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "arcana:teleport_wand",
+    "count": 1
+  }
+}

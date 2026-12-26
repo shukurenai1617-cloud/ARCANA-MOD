@@ -1,0 +1,12 @@
+{
+  "item.arcana.fireball_wand": "Fireball Wand",
+  "item.arcana.beam_wand": "Beam Wand",
+  "item.arcana.teleport_wand": "Teleport Wand",
+  "item.arcana.movement_wand": "Movement Wand",
+  "item.arcana.cataclysm_staff": "Cataclysm Staff",
+  "item.arcana.inferno_sigil": "Inferno Sigil",
+  "item.arcana.void_heart": "Void Heart",
+  "itemGroup.arcana": "Arcana",
+  "entity.arcana.inferno_lord": "Inferno Lord",
+  "entity.arcana.void_colossus": "Void Colossus"
+}

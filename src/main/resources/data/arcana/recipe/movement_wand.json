@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  G",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "G": "minecraft:feather",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "arcana:movement_wand",
+    "count": 1
+  }
+}
